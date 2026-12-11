@@ -2,7 +2,7 @@
 
 [![C++](https://img.shields.io/badge/C%2B%2B-11%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
-[![Build](https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge)]()
+[![Build](https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge)](https://github.com/asg72)
 
 *A modular, console-based Student & Grade Management System built with Object-Oriented C++*
 
@@ -44,15 +44,18 @@
          ┌─────────────────┼─────────────────┐
          ▼                 ▼                 ▼
   ➕ Add Record     🔍 Search by ID   🗑️ Delete Record
+```
+
+---
 
 ## 🔧 Core Components
 
 | Component | Description | Key Methods |
-| --- | --- | --- |
-| **📚 `Student**` | Base class managing core student identity details | `stuInfo()` |
-| **📝 `Grades**` | Virtually inherits `Student` to store and validate subject marks | `setGrade()` |
-| **🖥️ `Display**` | Combines `Student` and `Grades` to handle full CRUD operations | `Info()`, `getInfo()`, `searchById()`, `deleteStudentInfo()` |
-| **🎮 `Menu / Main**` | Controls user navigation, input validation, and program lifecycle | `menu()`, `main()` |
+| :--- | :--- | :--- |
+| **📚 `Student`** | Base class managing core student identity details | `stuInfo()` |
+| **📝 `Grades`** | Virtually inherits `Student` to store and validate subject marks | `setGrade()` |
+| **🖥️ `Display`** | Combines `Student` and `Grades` to handle full CRUD operations | `Info()`, `getInfo()`, `searchById()`, `deleteStudentInfo()` |
+| **🎮 `Menu / Main`** | Controls user navigation, input validation, and program lifecycle | `menu()`, `main()` |
 
 ---
 
@@ -64,24 +67,22 @@ Ensure you have a C++ compiler with C++11 support or later installed:
 
 ```bash
 g++ --version
-
 ```
 
 ### 📦 Installation & Compilation
 
 ```bash
 # Clone the repository
-git clone [https://github.com/asg72/Library-Management-cpp.git](https://github.com/asg72/Library-Management-cpp.git)
+git clone [https://github.com/asg72/StudentSphere.git](https://github.com/asg72/StudentSphere.git)
 
 # Navigate to the project directory
-cd Library-Management-cpp
+cd StudentSphere
 
 # Compile the application
 g++ -std=c++11 -o studentsphere StudentSphere.cpp
 
 # Run StudentSphere
 ./studentsphere
-
 ```
 
 ---
@@ -100,7 +101,6 @@ g++ -std=c++11 -o studentsphere StudentSphere.cpp
 │  4. 🗑️  Delete Student Info          │
 │  5. 🚪 Exit                          │
 └──────────────────────────────────────┘
-
 ```
 
 ### 💡 Example Workflow
@@ -125,7 +125,6 @@ Enter Student ID to search: 101
 Student found:
 Name: Aarav, Age: 20
 Grades - Math: 92, Physic: 88, Chemistry: 90
-
 ```
 
 ---
@@ -139,7 +138,6 @@ StudentSphere/
 ├── 📄 StudentSphere.cpp      # Complete OOP source code & CLI loop
 ├── 📖 README.md              # Project documentation
 └── 📜 LICENSE                # MIT License
-
 ```
 
 ### 🏗️ Class Hierarchy
@@ -167,7 +165,6 @@ StudentSphere/
     ├── 📋 void getInfo()
     ├── 🔍 void searchById(int id)
     └── 🗑️ void deleteStudentInfo(int id)
-
 ```
 
 ---
@@ -175,17 +172,14 @@ StudentSphere/
 ## 🚀 Advanced Features
 
 ### 🧬 Diamond-Safe Virtual Inheritance
-
 Prevents duplicate base subobjects when combining student profile data and subject grades inside `Display`:
 
 ```cpp
 class Grades : virtual public Student { ... };
 class Display : virtual public Student, public Grades { ... };
-
 ```
 
 ### 🛡️ Bounded Grade Validation & Stream Recovery
-
 Enforces valid `0–100` score boundaries and recovers gracefully from non-numeric menu inputs:
 
 ```cpp
@@ -194,11 +188,9 @@ do {
     cin >> m;
     cin.ignore();
 } while (m < 0 || m > 100);
-
 ```
 
 ### 🗑️ Synchronized Multi-Vector Deletion
-
 Prompts for explicit user confirmation before erasing matching indices across all six parallel vectors:
 
 ```cpp
@@ -210,7 +202,6 @@ if (choice == 'y' || choice == 'Y') {
     physic.erase(physic.begin() + i);
     chemistry.erase(chemistry.begin() + i);
 }
-
 ```
 
 ---
@@ -218,17 +209,15 @@ if (choice == 'y' || choice == 'Y') {
 ## 🗺️ Roadmap
 
 ### 📅 Version 2.0 - Coming Soon!
-
-* [ ] 🗃️ **File Persistence:** Save and load student records automatically using CSV/text files
-* [ ] 🧮 **GPA & Percentage Engine:** Auto-calculate total marks, percentage, and letter grades
-* [ ] 🔄 **Update Student Records:** Edit existing student details or subject scores by ID
-* [ ] 🔒 **Duplicate ID Guard:** Prevent registering multiple students with the same ID
+- [ ] 🗃️ **File Persistence:** Save and load student records automatically using CSV/text files
+- [ ] 🧮 **GPA & Percentage Engine:** Auto-calculate total marks, percentage, and letter grades
+- [ ] 🔄 **Update Student Records:** Edit existing student details or subject scores by ID
+- [ ] 🔒 **Duplicate ID Guard:** Prevent registering multiple students with the same ID
 
 ### 🎨 Version 1.x Enhancements
-
-* [ ] 📝 **Full Name Support:** Switch to `getline()` to allow multi-word student names with spaces
-* [ ] 📈 **Leaderboard & Sorting:** Sort students by total score, subject marks, or ID
-* [ ] 🧱 **Encapsulated Struct/Object Model:** Refactor parallel vectors into a unified `StudentRecord` model
+- [ ] 📝 **Full Name Support:** Switch to `getline()` to allow multi-word student names with spaces
+- [ ] 📈 **Leaderboard & Sorting:** Sort students by total score, subject marks, or ID
+- [ ] 🧱 **Encapsulated Struct/Object Model:** Refactor parallel vectors into a unified `StudentRecord` model
 
 ---
 
@@ -246,14 +235,4 @@ Contributions are welcome!
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the LICENSE file for details.
-
-```
-
-<ElicitationsGroup message="Want to upgrade StudentSphere or polish your GitHub repo next?">
-  <Elicitation label="Upgrade StudentSphere.cpp with GPA calculation and full-name input" query="Refactor StudentSphere.cpp to support full names with spaces using getline, prevent duplicate student IDs, and calculate average percentage and grade."/>
-  <Elicitation label="Add file persistence so student records save between runs" query="Add C++ fstream file saving and loading to StudentSphere.cpp so student records persist automatically."/>
-  <Elicitation label="Write strong resume bullet points for my C++ OOP projects" query="Write ATS-friendly resume bullet points for my StudentSphere and Library Management System C++ projects."/>
-</ElicitationsGroup>
-
-```
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
