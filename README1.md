@@ -26,13 +26,13 @@
 ```mermaid
 graph TD
     A["📚 Student Class<br/>(ID, Name, Age)"]
-    B["📝 Grades Class<br/>(Math, Physics, Chemistry)"]
-    C["🖥️ Display Class<br/>(CRUD & Reporting)"]
+    B["📝 Grades Class<br/>Subject Grades"]
+    C["🖥️ Display Class<br/>CRUD & Reports"]
 
     D["➕ Info()<br/>Add Student"]
     E["📋 getInfo()<br/>Display All"]
     F["🔍 searchById()<br/>Search by ID"]
-    G["🗑️ deleteStudentInfo()<br/>Delete Record"]
+    G["🗑️ Delete Info<br/>Delete by ID"]
 
     A -->|virtual public| B
     A -->|virtual public| C
