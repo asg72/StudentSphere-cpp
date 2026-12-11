@@ -71,7 +71,7 @@ g++ --version
 
 ```bash
 # Clone the repository
-git clone [https://github.com/asg72/StudentSphere.git](https://github.com/asg72/StudentSphere.git)
+git clone [https://github.com/asg72/StudentSphere-cpp.git](https://github.com/asg72/StudentSphere-cpp.git)
 
 # Navigate to the project directory
 cd StudentSphere
