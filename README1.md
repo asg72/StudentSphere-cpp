@@ -1,4 +1,3 @@
-```markdown
 # 🎓 StudentSphere
 
 [![C++](https://img.shields.io/badge/C%2B%2B-11%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
@@ -45,10 +44,6 @@
          ┌─────────────────┼─────────────────┐
          ▼                 ▼                 ▼
   ➕ Add Record     🔍 Search by ID   🗑️ Delete Record
-
-```
-
----
 
 ## 🔧 Core Components
 
