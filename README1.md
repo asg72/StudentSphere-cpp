@@ -23,27 +23,25 @@
 
 ## 🏗️ Architecture
 
-```text
-                ┌─────────────────────┐
-                │   📚 Student Class  │
-                │  (ID, Name, Age)    │
-                └──────────┬──────────┘
-                           │ virtual public
-                           ▼
-                ┌─────────────────────┐
-                │   📝 Grades Class   │
-                │ (Math, Phys, Chem)  │
-                └──────────┬──────────┘
-                           │ public + virtual Student
-                           ▼
-                ┌─────────────────────┐
-                │  🖥️ Display Class   │
-                │ (CRUD & Reporting)  │
-                └──────────┬──────────┘
-                           │
-         ┌─────────────────┼─────────────────┐
-         ▼                 ▼                 ▼
-  ➕ Add Record     🔍 Search by ID   🗑️ Delete Record
+```mermaid
+graph TD
+    A["📚 Student Class<br/>(ID, Name, Age)"]
+    B["📝 Grades Class<br/>(Math, Physics, Chemistry)"]
+    C["🖥️ Display Class<br/>(CRUD & Reporting)"]
+
+    D["➕ Info()<br/>Add Student"]
+    E["📋 getInfo()<br/>Display All"]
+    F["🔍 searchById()<br/>Search by ID"]
+    G["🗑️ deleteStudentInfo()<br/>Delete Record"]
+
+    A -->|virtual public| B
+    A -->|virtual public| C
+    B -->|public| C
+
+    C --> D
+    C --> E
+    C --> F
+    C --> G
 ```
 
 ---
